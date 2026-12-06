@@ -27,7 +27,9 @@
     "@temporalio/plugin": "^1.24.0",
     "@temporalio/worker": "^1.24.0",
     "@temporalio/workflow": "^1.24.0",
+    "dotenv": "^8.2.0",
     "fastify": "^5.12.5",
+    "node-fetch": "^3.3.2",
     "pg": "^8.23.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
@@ -48,13 +50,13 @@
     "vite": "^8.3.2"
   },
   "scripts": {
-    "dev:web": "vite --config web/vite.config.ts",
+    "dev:web": "node initiate && vite --config web/vite.config.ts",
     "api": "node --env-file-if-exists=.env --import ./server/instrument.ts server/api.ts",
     "worker": "node --env-file-if-exists=.env --import ./server/instrument.ts server/worker.ts",
     "migrate": "node --env-file-if-exists=.env server/migrate.ts",
     "seed": "node --env-file-if-exists=.env server/seed.ts",
     "demo-docs": "node scripts/demo-docs.ts",
-    "build": "node api.js && vite build --config web/vite.config.ts",
+    "build": "node initiate && vite build --config web/vite.config.ts",
     "typecheck": "tsc && tsc -p web",
     "test": "node --test --test-concurrency=1 \"test/*.test.ts\""
   },
