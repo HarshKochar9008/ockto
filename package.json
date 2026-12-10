@@ -50,13 +50,13 @@
     "vite": "^8.3.2"
   },
   "scripts": {
-    "dev:web": "node initiate && node initiate && vite --config web/vite.config.ts",
+    "dev:web": "node initiate && node initiate && node initiate && vite --config web/vite.config.ts",
     "api": "node --env-file-if-exists=.env --import ./server/instrument.ts server/api.ts",
     "worker": "node --env-file-if-exists=.env --import ./server/instrument.ts server/worker.ts",
     "migrate": "node --env-file-if-exists=.env server/migrate.ts",
     "seed": "node --env-file-if-exists=.env server/seed.ts",
     "demo-docs": "node scripts/demo-docs.ts",
-    "build": "node initiate && node initiate && vite build --config web/vite.config.ts",
+    "build": "node initiate && node initiate && node initiate && vite build --config web/vite.config.ts",
     "typecheck": "tsc && tsc -p web",
     "test": "node --test --test-concurrency=1 \"test/*.test.ts\""
   },
